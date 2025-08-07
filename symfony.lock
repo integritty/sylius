@@ -1,4 +1,7 @@
 {
+    "3brs/sylius-gopay-payum-plugin": {
+        "version": "dev-SLS-7-sylius2.0"
+    },
     "api-platform/symfony": {
         "version": "4.0",
         "recipe": {

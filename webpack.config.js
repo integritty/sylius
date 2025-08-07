@@ -81,7 +81,29 @@ const appAdminConfig = Encore.getWebpackConfig();
 appAdminConfig.externals = Object.assign({}, appAdminConfig.externals, { window: 'window', document: 'document' });
 appAdminConfig.name = 'app.admin';
 
-module.exports = [shopConfig, adminConfig, appShopConfig, appAdminConfig];
+
+Encore.reset();
+
+// Workshop theme
+Encore
+  .setOutputPath('public/build/workshop/shop')
+  .setPublicPath('/build/workshop/shop')
+  .addEntry('workshop-shop-entry', './themes/WorkshopTheme/assets/entry.js')
+  .disableSingleRuntimeChunk()
+  .cleanupOutputBeforeBuild()
+  .enableSourceMaps(!Encore.isProduction())
+  .enableVersioning(Encore.isProduction())
+  .enableSassLoader();
+
+const workshopShopConfig = Encore.getWebpackConfig();
+
+workshopShopConfig.resolve.alias['sylius/ui'] = uiBundleScripts;
+workshopShopConfig.resolve.alias['sylius/ui-resources'] = uiBundleResources;
+workshopShopConfig.resolve.alias['sylius/bundle'] = syliusBundles;
+workshopShopConfig.externals = Object.assign({}, workshopShopConfig.externals, { window: 'window', document: 'document' });
+workshopShopConfig.name = 'workshop.shop';
+
+module.exports = [shopConfig, adminConfig, appShopConfig, appAdminConfig, workshopShopConfig];
 
 /**
  * Merge controllers.json from multiple files into one and store in cache
